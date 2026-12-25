@@ -1,0 +1,41 @@
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials
+credentials.*
+
+# AWS CLI / SDK local configuration & exports
+.aws/
+aws-credentials*
+*.aws
+*accessKeys*.csv
+*_accessKeys.csv
+rootkey.csv
+
+# Terraform / IaC local state (if added later)
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+
+# Sensitive logs or exported raw CloudTrail data
+*.log
+*.json.gz
+cloudtrail-export*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local agent / tool metadata
+.gravitas/
