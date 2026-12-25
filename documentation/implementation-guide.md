@@ -25,7 +25,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
 5. Name the secret: `demo/security-monitoring/app-secret`.
 6. Keep default automatic rotation disabled for this lab and click **Store**.
 
-> **Screenshot to capture:** `screenshots/secrets-manager.png` (keep secret value hidden).
+![AWS Secrets Manager — Reference Screenshot](../screenshots/secrets-manager.png)
 
 ---
 
@@ -44,7 +44,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
 5. Under **Choose log events**, select **Management events** and ensure **Read** and **Write** are both checked (`GetSecretValue` is a **Read** management event).
 6. Review settings and choose **Create trail**.
 
-> **Screenshot to capture:** `screenshots/cloudtrail-configuration.png`
+![CloudTrail Configuration — Reference Screenshot](../screenshots/cloudtrail-configuration.png)
 
 ---
 
@@ -55,7 +55,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
 3. Filter by **Event name** = `GetSecretValue`.
 4. Confirm an event appears with `eventSource`: `secretsmanager.amazonaws.com` (may take a few minutes to appear).
 
-> **Screenshot to capture:** `screenshots/cloudtrail-events.png`
+![CloudTrail Event History — Reference Screenshot](../screenshots/cloudtrail-events.png)
 
 ---
 
@@ -65,7 +65,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
 2. Open `/aws/cloudtrail/security-monitoring`.
 3. Select the latest log stream and verify JSON CloudTrail events are arriving.
 
-> **Screenshot to capture:** `screenshots/cloudwatch-logs.png`
+![CloudWatch Logs — Reference Screenshot](../screenshots/cloudwatch-logs.png)
 
 ---
 
@@ -88,7 +88,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
    - **Default value:** `0`
 4. Review and choose **Create metric filter**.
 
-> **Screenshot to capture:** `screenshots/metric-filter.png`
+![CloudWatch Metric Filter — Reference Screenshot](../screenshots/metric-filter.png)
 
 ---
 
@@ -120,7 +120,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
    - **Select an existing SNS topic:** `security-monitoring-alerts`
 5. Name the alarm `SecretsManager-Unauthorized-Access-Alarm` and choose **Create alarm**.
 
-> **Screenshot to capture:** `screenshots/cloudwatch-alarm.png` (after triggering the test in Step 8)
+![CloudWatch Alarm — Reference Screenshot](../screenshots/cloudwatch-alarm.png)
 
 ---
 
@@ -128,7 +128,7 @@ This guide walks through deploying the monitoring pipeline in your own AWS accou
 
 Follow the verification steps in [`testing-and-validation.md`](testing-and-validation.md) to trigger a new `GetSecretValue` event, confirm the alarm transitions to `ALARM`, and verify email delivery.
 
-> **Screenshot to capture:** `screenshots/sns-email-alert.png` (redact email address and account ID before committing)
+![SNS Email Alert — Reference Screenshot](../screenshots/sns-email-alert.png)
 
 ---
 

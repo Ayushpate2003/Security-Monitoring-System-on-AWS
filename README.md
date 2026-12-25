@@ -34,7 +34,7 @@
 - [Troubleshooting](#troubleshooting)
 - [Security Best Practices](#security-best-practices)
 - [Cost Considerations and Cleanup](#cost-considerations-and-cleanup)
-- [Screenshot Checklist (Pending Capture)](#screenshot-checklist-pending-capture)
+- [Screenshot Walkthrough](#screenshot-walkthrough)
 - [Key Learnings](#key-learnings)
 - [Future Improvements](#future-improvements)
 - [Project Author](#project-author)
@@ -49,7 +49,7 @@ This repository documents the design, configuration, and validation workflow for
 
 The system establishes continuous auditing and automated alerting around sensitive credentials stored in **AWS Secrets Manager**. Whenever an identity accesses a secret value (`GetSecretValue`), **AWS CloudTrail** records the API call, archives the audit log in **Amazon S3**, and streams events to **Amazon CloudWatch Logs**. A **CloudWatch Metric Filter** matches the secret access pattern, increments a custom metric, and triggers a **CloudWatch Alarm** that publishes an alert to an **Amazon SNS** topic for email delivery.
 
-> **Documentation Status:** This repository is initialized with full technical documentation, architecture diagrams, validation procedures, and troubleshooting guides. Live AWS Console screenshots are **not yet committed** and should be captured from your own AWS environment after deploying and verifying each stage (see [Screenshot Checklist](#screenshot-checklist-pending-capture)). No unverified results or placeholder console screenshots are included.
+> **Reference Screenshots:** The walkthrough screenshots in `screenshots/` are sourced from the public [NextWork "Build a Security Monitoring System" guide](https://nextwork.ai/projects/a6948fcf-cdce-53e8-9037-892917ce7585?track=high) for documentation illustration. Before publishing as personal deployment proof, consider replacing them with redacted captures from your own AWS account.
 
 ---
 
@@ -145,7 +145,14 @@ aws-security-monitoring-system/
 │   ├── architecture-diagram.md
 │   └── architecture.png
 ├── screenshots/
-│   └── project-banner.png
+│   ├── project-banner.png
+│   ├── secrets-manager.png
+│   ├── cloudtrail-configuration.png
+│   ├── cloudtrail-events.png
+│   ├── cloudwatch-logs.png
+│   ├── metric-filter.png
+│   ├── cloudwatch-alarm.png
+│   └── sns-email-alert.png
 ├── documentation/
 │   ├── implementation-guide.md
 │   ├── testing-and-validation.md
@@ -332,17 +339,30 @@ Running this project may incur **small AWS charges** outside Free Tier allowance
 
 ---
 
-## Screenshot Checklist (Pending Capture)
+## Screenshot Walkthrough
 
-To avoid fabricating evidence, only existing assets are committed (`screenshots/project-banner.png` and `architecture/architecture.png`). Capture and redact these AWS Console screenshots after completing your deployment:
+> **Attribution:** The console screenshots below are sourced from the public [NextWork "Build a Security Monitoring System" reference project](https://nextwork.ai/projects/a6948fcf-cdce-53e8-9037-892917ce7585?track=high). They illustrate each stage of the monitoring pipeline; replace them with your own redacted AWS Console captures after running the lab in your personal account.
 
-- [ ] `screenshots/secrets-manager.png` — Secret overview page (value hidden)
-- [ ] `screenshots/cloudtrail-configuration.png` — Trail settings showing S3 + CloudWatch Logs
-- [ ] `screenshots/cloudtrail-events.png` — `GetSecretValue` entry in CloudTrail Event History
-- [ ] `screenshots/cloudwatch-logs.png` — CloudTrail log group/stream containing JSON events
-- [ ] `screenshots/metric-filter.png` — Configured filter pattern and custom metric
-- [ ] `screenshots/cloudwatch-alarm.png` — Alarm in `ALARM` state with SNS action attached
-- [ ] `screenshots/sns-email-alert.png` — Received alert email (email address & account ID redacted)
+### 1. AWS Secrets Manager
+![Secrets Manager Configuration](screenshots/secrets-manager.png)
+
+### 2. CloudTrail & CloudWatch Logs Configuration
+![CloudTrail Configuration](screenshots/cloudtrail-configuration.png)
+
+### 3. CloudTrail Event History (`GetSecretValue`)
+![CloudTrail GetSecretValue Events](screenshots/cloudtrail-events.png)
+
+### 4. CloudWatch Logs Group
+![CloudWatch Logs](screenshots/cloudwatch-logs.png)
+
+### 5. CloudWatch Metric Filter
+![CloudWatch Metric Filter](screenshots/metric-filter.png)
+
+### 6. CloudWatch Alarm (`ALARM` State)
+![CloudWatch Alarm in ALARM State](screenshots/cloudwatch-alarm.png)
+
+### 7. Amazon SNS Email Alert
+![SNS Email Alert Notification](screenshots/sns-email-alert.png)
 
 ---
 
